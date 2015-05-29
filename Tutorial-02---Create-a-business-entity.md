@@ -10,7 +10,7 @@ References:
 
 ### Organizing and naming entities ###
 
-Create java packages to accommodate related artifacts (entity classes, repositories, services etc). A way to do this could be creating different packages per domain module e.g. gr.example.app.accounting.
+Create java packages to accommodate related artifacts (entity classes, repositories, services etc). A way to do this could be creating different packages per domain module e.g. gr.mycompany.myproduct.code.domain.accounting.
 Also, according to Domain Driven Design, classes should be organized in contextual groups. See a typical example:
 
 ```
@@ -57,7 +57,7 @@ Name the entities, the respective java file and the entity fields using singular
 
 #### Sample class
 
-Copy the sample code in the correct package and make the required changes. 
+Copy the sample code in the correct package (according to the proposed structure above) and make the required changes.
 
 Remove the QAircraft class if created in `target/generated-sources/java`
 
@@ -153,7 +153,7 @@ public class Aircraft extends EntityBase {
 
 #### Sample repository
 
-Copy the sample code in the correct package and make the required changes. 
+Copy the sample code in the correct package (e.g. gr.mycompany.myproduct.core.repository.accounting) and make the required changes. 
 
 ```java
 package gr.hcaa.avis.core.repository;
@@ -173,6 +173,8 @@ public interface AircraftsRepository extends AppRepository<Aircraft, UUID, Long>
 }
 ```
 #### Sample implementation of custom repository
+
+If you want to add quick search functionality, you have to implement the `SearchableByTerm` interface. See sample code below and create a similar class under e.g. gr.mycompany.myproduct.persistence.jpa.accounting
 
 ```java
 package gr.hcaa.avis.persistence.jpa;
