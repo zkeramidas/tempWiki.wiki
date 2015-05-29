@@ -483,6 +483,14 @@ And because the entity is @Audited we also need:
             initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" 
             referencedColumnNames="ID" referencedTableName="REVISIONS"/>
     </changeSet>
+
+    <changeSet author="tester" id="007">
+        <addForeignKeyConstraint baseColumnNames="CREATED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_CREATED_BY_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
+    </changeSet>
+    <changeSet author="tester" id="008">
+        <addForeignKeyConstraint baseColumnNames="LAST_MODIFIED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_LAST_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
+    </changeSet>
+
 ```
 
 ### Extra configuration required for UUID
