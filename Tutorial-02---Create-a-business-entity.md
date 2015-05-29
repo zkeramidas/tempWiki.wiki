@@ -6,7 +6,6 @@ References:
 * [Java naming conventions](http://www.oracle.com/technetwork/java/codeconventions-135099.html)
 * [Domain Driven Design](http://en.wikipedia.org/wiki/Domain-driven_design)
 * [Working With Entities](Working With Entities)
-* [Working With Liquibase](Working With Liquibase)
 
 ## Create the Java class ##
 
@@ -306,34 +305,24 @@ define(['jquery',
     ...
 ```
 
-2. Add a dependency to the new javascript
+2. Add a dependency to the new javascript in the `modules/webui/app/app.js`
 
 ```javascript
 /*global define*/
 define(['angular',
         'text!./app.html',
         'css!bootstrap-css',
-        'css!styles/main',
-        'css!font-awesome-css',
-        'css!de-metr/style-metronic-minimized',
-        'css!de-metr/style-minimized',
-        'css!de-metr/default-minimized',
-        'css!styles/library-style-overrides',
-        'angular-route',
-        'security/security',
-        'home/home',
-        'rlslog/rlslog',
+        // ... code ommitted
         'help/help',
-        'accounting/accounting',   // No .js suffix needed
+        'accounting/accounting',   // Note that no .js suffix needed
         'support/logs/logs',
         'angular-blocks'], function (angular, appTemplate) {
 	
 	'use strict';
 
-  var module = angular.module('app', ['ngRoute', /*'$strap', */'angular-blocks', 'security', 'home', 'rlslog', 'help', 'accounting', 'logs']);
+  var module = angular.module('app', 
+     ['ngRoute', 'angular-blocks', 'security', 'home', 'rlslog', 'help', 'accounting', 'logs']);
 ```
-
-
 
 ## Writing a database update script ##
 
@@ -341,6 +330,7 @@ References:
 
 * [http://www.liquibase.org/documentation/index.html](http://www.liquibase.org/documentation/index.html)
 * [Liquibase datatypes and how they are converted for different databases](http://stackoverflow.com/a/28626825)
+* [Working With Liquibase](Working With Liquibase)
 
 When a developer makes a change that affects one or more database objects, the liquibase changelog should be edited.
 Add the changeSets in folder `src/main/liquibase-resources/gr/<mycompany>/<myproduct>/db.changelog-1.0.xml` 
