@@ -292,7 +292,17 @@ define(['jquery',
 });
 ```
 
+### Add an entry in the menu ###
 
+Update the application menu variable in the `modules/webui/app/app.js` like in the example:
+
+```javascript
+    var mainMenu = [
+      {itemName: 'Accounting', implemented: true, subMenu: [
+        {itemName: 'Persons', location: 'persons', implemented: true},
+      ]},
+    ...
+```
 
 
 
