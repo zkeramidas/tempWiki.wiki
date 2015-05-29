@@ -5,6 +5,8 @@ References:
 * [Java tutorial - Persistence - Entities](https://docs.oracle.com/javaee/7/tutorial/persistence-intro001.htm#BNBQA)
 * [Java naming conventions](http://www.oracle.com/technetwork/java/codeconventions-135099.html)
 * [Domain Driven Design](http://en.wikipedia.org/wiki/Domain-driven_design)
+* [Working With Entities](Working With Entities)
+* [Working With Liquibase](Working With Liquibase)
 
 ## Create the Java class ##
 
