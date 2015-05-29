@@ -294,7 +294,7 @@ define(['jquery',
 
 ### Add an entry in the menu ###
 
-Update the application menu variable in the `modules/webui/app/app.js` like in the example:
+1. Update the application menu variable in the `modules/webui/app/app.js`
 
 ```javascript
     var mainMenu = [
@@ -304,6 +304,32 @@ Update the application menu variable in the `modules/webui/app/app.js` like in t
     ...
 ```
 
+2. Add a dependency to the new javascript
+
+```javascript
+/*global define*/
+define(['angular',
+        'text!./app.html',
+        'css!bootstrap-css',
+        'css!styles/main',
+        'css!font-awesome-css',
+        'css!de-metr/style-metronic-minimized',
+        'css!de-metr/style-minimized',
+        'css!de-metr/default-minimized',
+        'css!styles/library-style-overrides',
+        'angular-route',
+        'security/security',
+        'home/home',
+        'rlslog/rlslog',
+        'help/help',
+        'accounting/accounting',   // No .js suffix needed
+        'support/logs/logs',
+        'angular-blocks'], function (angular, appTemplate) {
+	
+	'use strict';
+
+  var module = angular.module('app', ['ngRoute', /*'$strap', */'angular-blocks', 'security', 'home', 'rlslog', 'help', 'accounting', 'logs']);
+```
 
 
 ### Annotating fields ###
