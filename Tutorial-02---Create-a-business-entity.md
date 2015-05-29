@@ -172,7 +172,70 @@ public interface AircraftsRepository extends AppRepository<Aircraft, UUID, Long>
 
 }
 ```
+#### Sample implementation of custom repository
 
+```java
+package gr.hcaa.avis.persistence.jpa;
+
+import gr.com.ist.commun.core.repository.SearchableByTerm;
+import gr.hcaa.avis.core.domain.Aircraft;
+import gr.hcaa.avis.core.domain.QAircraft;
+import gr.hcaa.avis.core.repository.AircraftsRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Component;
+
+import com.mysema.query.types.expr.BooleanExpression;
+
+@Component("aircraftsRepositoryImpl")
+public class JpaAircraftsCustomRepository implements SearchableByTerm<Aircraft> {
+    @Autowired
+    AircraftsRepository aircraftsRepository;
+
+    @Override
+    public Page<Aircraft> searchTerm(String term, Pageable pageable) {
+        QAircraft aircraft = QAircraft.aircraft;
+        BooleanExpression predicate;
+        if (term == null) {
+            predicate = null;
+        } else if (term.matches("^#[A-Z0-9%_]+$")) {
+            predicate = aircraft.registration.like(term.substring(1));
+        } else if (term.matches("^[A-Z0-9]{3,5}$") && (!term.matches("^[0-9]+$"))) {
+            predicate = aircraft.aircraftType.codeICAO.equalsIgnoreCase(term)
+                    .or(aircraft.registration.containsIgnoreCase(term));
+            if (term.matches("^[A-Z0-9]{3}$")) {
+                predicate = predicate.or(aircraft.aircraftType.codeIATA.equalsIgnoreCase(term))
+                		.or(aircraft.airline.codeICAO.containsIgnoreCase(term));
+            }
+        } else {
+        	predicate = aircraft.registration.containsIgnoreCase(term)
+        			.or(aircraft.airlineLegacyCode.containsIgnoreCase(term))
+        			.or(aircraft.aircraftType.codeIATA.containsIgnoreCase(term))
+		            .or(aircraft.aircraftType.codeICAO.containsIgnoreCase(term))
+		            .or(aircraft.aircraftType.name.containsIgnoreCase(term))
+		            .or(aircraft.airline.codeIATA.containsIgnoreCase(term))
+                    .or(aircraft.airline.codeICAO.containsIgnoreCase(term))
+                    .or(aircraft.airline.legacy2Char.containsIgnoreCase(term))
+                    .or(aircraft.airline.legacy3Char.containsIgnoreCase(term))
+                    .or(aircraft.airline.name.containsIgnoreCase(term));
+            if (term.matches("^[0-9]+$")) {
+            	predicate = predicate
+            			.or(aircraft.mtowInKilosOverride.eq(new Integer(term)))
+            			.or(aircraft.passengerSeatsOverride.eq(new Integer(term)))
+            			.or(aircraft.aircraftType.mtowInKilos.eq(new Integer(term)))
+            			.or(aircraft.aircraftType.passengerSeats.eq(new Integer(term)));
+            }
+
+        }
+
+        return aircraftsRepository.findAll(predicate, pageable);
+    }
+
+}
+
+```
 
 ### Annotating fields ###
 
