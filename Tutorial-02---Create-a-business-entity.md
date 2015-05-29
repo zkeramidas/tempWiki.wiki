@@ -55,7 +55,7 @@ gr
 
 Name the entities, the respective java file and the entity fields using singular e.g. Customer. Use plural to name the database table e.g. CUSTOMERS
 
-#### Sample class
+### Sample class
 
 Copy the sample code in the correct package (according to the proposed structure above) and make the required changes.
 
@@ -151,7 +151,7 @@ public class Aircraft extends EntityBase {
 
 ```
 
-#### Sample repository
+### Sample repository
 
 Copy the sample code in the correct package (e.g. gr.mycompany.myproduct.core.repository.accounting) and make the required changes. 
 
@@ -172,7 +172,7 @@ public interface AircraftsRepository extends AppRepository<Aircraft, UUID, Long>
 
 }
 ```
-#### Sample implementation of custom repository
+### Sample implementation of custom repository
 
 If you want to add quick search functionality, you have to implement the `SearchableByTerm` interface. See sample code below and create a similar class under e.g. gr.mycompany.myproduct.persistence.jpa.accounting
 
@@ -238,6 +238,63 @@ public class JpaAircraftsCustomRepository implements SearchableByTerm<Aircraft> 
 }
 
 ```
+
+## Create the UI for managing the entity
+
+### Setup the "EntityDefinition" ###
+
+Create a new javascript file under `webui/app/modules/accounting` with name e.g. `accounting.js`, copy the sample code below and make the required modifications.
+
+```javascript
+/*global define */
+define(['jquery',
+        'angular',
+        'entityCrud/entityCrud',
+        'angular-route',
+        'core'
+        ], function($, angular, entityCrud) {
+	'use strict';
+
+	var module = angular.module('accounting', ['ngRoute', '$strap', 'core']);
+
+  module.factory('SpaceDefinition', ['SpaceAPI', 'SpaceTypeDefinition', 'AirportDefinition',
+    function(SpaceAPI, SpaceTypeDefinition, AirportDefinition) {
+      return {
+        domainClassName: 'gr.hcaa.avis.core.domain.rents.Space',
+        url: 'spaces',
+        resourceApi: SpaceAPI,
+        entityDisplayName: function(space) {
+          return space.code + '@' + (space.airport || {}).codeIATA + '/' + (space.spaceType || {}).name;
+        },
+        name: {
+          singular: 'Χώρος',
+          singularGeneral: 'χώρου',
+          plural: 'Χώροι',
+          pluralGeneral: 'χώρων',
+          singularAccusative: 'Χώρο',
+          pluralAccusative: 'Χώρους'
+        },
+        fields: [
+          {name: 'code', label: 'Κωδικός', length: 6, width: 1},
+          {name: 'airport', label: 'Αεροδρόμιο', width: 2, selectFrom: AirportDefinition, selectFromFinder: 'findReportingAirports'},
+          {name: 'spaceType', label: 'Τύπος Χώρου', width: 1, selectFrom: SpaceTypeDefinition},
+          {name: 'areaInSquareMeters', label: 'Τετραγωνικά', width: 1, type: {numeric: 'MONETARY_AMOUNT'}},
+          {name: 'chargePerSquareMeter', label: 'Χρέωση ανά Τετραγωνικό', width: 1, type: {numeric: 'MONETARY_AMOUNT'}}
+        ]
+      };
+    }]);
+
+  ['Space'].forEach(function(entity) {
+    entityCrud.declareAngularStructuresForEntity(module, entity.entityName ? entity.entityName : entity, entity.options);
+  });
+
+  return module;
+});
+```
+
+
+
+
 
 ### Annotating fields ###
 
