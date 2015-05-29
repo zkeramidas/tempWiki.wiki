@@ -298,8 +298,8 @@ Update the application menu variable in the `modules/webui/app/app.js` like in t
 
 ```javascript
     var mainMenu = [
-      {itemName: 'Accounting', implemented: true, subMenu: [
-        {itemName: 'Persons', location: 'persons', implemented: true},
+      {itemName: 'Λογιστική', implemented: true, subMenu: [
+        {itemName: 'Πελάτες', location: 'customers', implemented: true},
       ]},
     ...
 ```
