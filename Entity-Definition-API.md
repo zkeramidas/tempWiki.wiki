@@ -159,17 +159,17 @@ label | 'Όνομα' | The field label to use as the input label or column heade
 length | 50 | The maximum length of characters allowed
 width | 3 | The width of the column in the entity list. It is a ratio and it depends on the width of all the visible columns. e.g. if there are three columns visible on a list view and the respective widths are: 5.5, 2.5, 2 then the first column should have the 55% of the total width, the 2nd should be 25% and the third 20% of the total width.
 optional | true | If the field is mandatory or not
-pattern | <regexp> | A regular expression for validating input e.g enter the pattern '/^[0-9]{1,4}$/' for accepting a number one to four digits long.
+pattern | "regexp" | A regular expression for validating input e.g enter the pattern '/^[0-9]{1,4}$/' for accepting a number one to four digits long.
 patternMessage | 'Δεν είναι σύμφωνο με...' | The message to display when the entered value does not match the pattern
-type | {<typeName>: <displayFormat>} | The field type (if not simple type i.e. string, int). Examples: 'boolean', {numeric: <numericPattern>}, {dateTime: 'dd/MM/yyyy'}, type: {dateRange: {format: 'dd/MM/yyyy'}}. <numericPattern> can be one of: TWO_DECIMALS_NUMBER, SIX_DECIMALS_NUMBER, MONETARY_AMOUNT, MONETARY_AMOUNT_4DECS, NON_NEGATIVE_INTEGER, NATURAL_NUMBER
+type | {"typeName": "displayFormat"} | The field type (if not simple type i.e. string, int). Examples: 'boolean', {numeric: "numericPattern"}, {dateTime: 'dd/MM/yyyy'}, type: {dateRange: {format: 'dd/MM/yyyy'}}. "numericPattern" can be one of: TWO_DECIMALS_NUMBER, SIX_DECIMALS_NUMBER, MONETARY_AMOUNT, MONETARY_AMOUNT_4DECS, NON_NEGATIVE_INTEGER, NATURAL_NUMBER
 info | 'Προσέξτε το εξής: ...' | A help text. Shows up as a (i) icon beside the field. User hovers on the icon to display a tooltip with this text
 showInList | false | If the field should show up in the list view. Default is TRUE. Set to 'optional' to not display initially but allow the user to show it if needed.
 embedded | [fieldDef1, fieldDef2, ...], | Displays a detail list. An array of fieldDefinition objects. Field names should match the corresponding field's @ElementCollection on the server side entity class
-selectFrom | <dataSource> | Use for selecting value(s) from a drop down select box. The <dataSource> can be another entityDefinition object (e.g. selectFrom: CountryDefinition) or an array of objects of the form: [{id: 'val1', text: 'επιλογή 1'}, {id: 'val2', text: 'επιλογή 2'}, ...]
+selectFrom | "dataSource" | Use for selecting value(s) from a drop down select box. The "dataSource" can be another entityDefinition object (e.g. selectFrom: CountryDefinition) or an array of objects of the form: [{id: 'val1', text: 'επιλογή 1'}, {id: 'val2', text: 'επιλογή 2'}, ...]
 multiValue | true | If field can hold more than one value i.e. it is a collection. Use in combination with "embedded? or "selectFrom" options
 selectFromFinder | 'finder' | Use a custom finder name (there should be a corresponding controller and repository method on the server side) or function.
-canBeSetWhen | <function> | If function returns true, field is editable. Function could for example consider other field values for calculating the result.
-displayAs | <function> | Function that handles how the field value is displayed on the entity list. Useful in cases of "multiValue" fields that we want to display a preview (or all) of the contents on the entity list view.
+canBeSetWhen | "function" | If function returns true, field is editable. Function could for example consider other field values for calculating the result.
+displayAs | "function" | Function that handles how the field value is displayed on the entity list. Useful in cases of "multiValue" fields that we want to display a preview (or all) of the contents on the entity list view.
 
 ### Action definition options ###
 
@@ -320,4 +320,5 @@ define(['angular',
       };
 
 ```
+
 
