@@ -5,56 +5,12 @@ References:
 * [Java tutorial - Persistence - Entities](https://docs.oracle.com/javaee/7/tutorial/persistence-intro001.htm#BNBQA)
 * [Java naming conventions](http://www.oracle.com/technetwork/java/codeconventions-135099.html)
 * [Domain Driven Design](http://en.wikipedia.org/wiki/Domain-driven_design)
-* [Working With Entities](Working With Entities)
+* [Reference - Working With Entities](Reference - Working With Entities)
 
 ## Create the Java class ##
 
-### Organizing and naming entities ###
-
-Create java packages to accommodate related artifacts (entity classes, repositories, services etc). A way to do this could be creating different packages per domain module e.g. gr.mycompany.myproduct.code.domain.accounting.
-Also, according to Domain Driven Design, classes should be organized in contextual groups. See a typical example:
-
-```
-gr
- +- mycompany
-    +- myproduct
-       +- core
-       |   +- domain
-       |   |   +- base
-       |   |   |  +- TimePeriod.java
-       |   |   |  +- Address.java
-       |   |   |
-       |   |   +- accounting
-       |   |       +- Customer.java
-       |   |       +- Invoice.java
-       |   |
-       |   +- repository
-       |   |   +- base
-       |   |   |  +- TimePeriodsRepository.java
-       |   |   |  +- AddressesRepository.java
-       |   |   |
-       |   |   +- accounting
-       |   |       +- CustomersRepository.java
-       |   |       +- InvoicesRepository.java
-       |   |
-       |   +- service
-       |       +- accounting
-       |           +- BillingService.java
-       |
-       +- persistence.jpa
-       |   +- accounting
-       |       +- JpaCustomersCustomRepository.java
-       |
-       +- web
-       |   +- controller
-       |       +- accounting
-       |           +- CustomerController.java
-       |
-       +- support
-          +- DateUtil.java
-```
-
-Name the entities, the respective java file and the entity fields using singular e.g. Customer. Use plural to name the database table e.g. CUSTOMERS
+See chapter "Organizing and naming entities" in [Reference - Working With Entities](Reference - Working With Entities) 
+on how to name your entities and how to organize tho folder structure of your application.
 
 ### Sample class
 
@@ -210,25 +166,25 @@ public class JpaAircraftsCustomRepository implements SearchableByTerm<Aircraft> 
                     .or(aircraft.registration.containsIgnoreCase(term));
             if (term.matches("^[A-Z0-9]{3}$")) {
                 predicate = predicate.or(aircraft.aircraftType.codeIATA.equalsIgnoreCase(term))
-                		.or(aircraft.airline.codeICAO.containsIgnoreCase(term));
+                        .or(aircraft.airline.codeICAO.containsIgnoreCase(term));
             }
         } else {
-        	predicate = aircraft.registration.containsIgnoreCase(term)
-        			.or(aircraft.airlineLegacyCode.containsIgnoreCase(term))
-        			.or(aircraft.aircraftType.codeIATA.containsIgnoreCase(term))
-		            .or(aircraft.aircraftType.codeICAO.containsIgnoreCase(term))
-		            .or(aircraft.aircraftType.name.containsIgnoreCase(term))
-		            .or(aircraft.airline.codeIATA.containsIgnoreCase(term))
+            predicate = aircraft.registration.containsIgnoreCase(term)
+                    .or(aircraft.airlineLegacyCode.containsIgnoreCase(term))
+                    .or(aircraft.aircraftType.codeIATA.containsIgnoreCase(term))
+                    .or(aircraft.aircraftType.codeICAO.containsIgnoreCase(term))
+                    .or(aircraft.aircraftType.name.containsIgnoreCase(term))
+                    .or(aircraft.airline.codeIATA.containsIgnoreCase(term))
                     .or(aircraft.airline.codeICAO.containsIgnoreCase(term))
                     .or(aircraft.airline.legacy2Char.containsIgnoreCase(term))
                     .or(aircraft.airline.legacy3Char.containsIgnoreCase(term))
                     .or(aircraft.airline.name.containsIgnoreCase(term));
             if (term.matches("^[0-9]+$")) {
-            	predicate = predicate
-            			.or(aircraft.mtowInKilosOverride.eq(new Integer(term)))
-            			.or(aircraft.passengerSeatsOverride.eq(new Integer(term)))
-            			.or(aircraft.aircraftType.mtowInKilos.eq(new Integer(term)))
-            			.or(aircraft.aircraftType.passengerSeats.eq(new Integer(term)));
+                predicate = predicate
+                        .or(aircraft.mtowInKilosOverride.eq(new Integer(term)))
+                        .or(aircraft.passengerSeatsOverride.eq(new Integer(term)))
+                        .or(aircraft.aircraftType.mtowInKilos.eq(new Integer(term)))
+                        .or(aircraft.aircraftType.passengerSeats.eq(new Integer(term)));
             }
 
         }
@@ -244,7 +200,9 @@ public class JpaAircraftsCustomRepository implements SearchableByTerm<Aircraft> 
 
 ### Setup the "EntityDefinition" ###
 
-Create a new javascript file under `webui/app/modules/accounting` with name e.g. `accounting.js`, copy the sample code below and make the required modifications.
+Create a new javascript file under `webui/app/modules/accounting` with name e.g. `accounting.js`, 
+copy the sample code below and make the required modifications. See [Reference - Entity Definition API](Entity Definition API)
+for details.
 
 ```javascript
 /*global define */
@@ -254,9 +212,9 @@ define(['jquery',
         'angular-route',
         'core'
         ], function($, angular, entityCrud) {
-	'use strict';
+    'use strict';
 
-	var module = angular.module('accounting', ['ngRoute', '$strap', 'core']);
+    var module = angular.module('accounting', ['ngRoute', '$strap', 'core']);
 
   module.factory('SpaceDefinition', ['SpaceAPI', 'SpaceTypeDefinition', 'AirportDefinition',
     function(SpaceAPI, SpaceTypeDefinition, AirportDefinition) {
@@ -305,7 +263,7 @@ define(['jquery',
     ...
 ```
 
-2. Add a dependency to the new javascript in the `modules/webui/app/app.js`
+2. Add a dependency to the new module's javascript in the `modules/webui/app/app.js`
 
 ```javascript
 /*global define*/
@@ -317,8 +275,8 @@ define(['angular',
         'accounting/accounting',   // Note that no .js suffix needed
         'support/logs/logs',
         'angular-blocks'], function (angular, appTemplate) {
-	
-	'use strict';
+    
+    'use strict';
 
   var module = angular.module('app', 
      ['ngRoute', 'angular-blocks', 'security', 'home', 'rlslog', 'help', 'accounting', 'logs']);
@@ -342,7 +300,7 @@ Example of creating change sets for `Airline` entity:
 
 ```xml
 
-    <changeSet author="ant (generated)" id="4">
+    <changeSet author="tester" id="001">
         <createTable tableName="AIRLINES">
             <column name="ID" type="${type.uuid}">
                 <constraints nullable="false"/>
@@ -363,28 +321,37 @@ Example of creating change sets for `Airline` entity:
         </createTable>
     </changeSet>
 
-    <changeSet author="ant (generated)" id="14">
+    <changeSet author="tester" id="002">
         <addPrimaryKey columnNames="ID" constraintName="SYS_C0058199" tableName="AIRLINES"/>
     </changeSet>
 
-    <changeSet author="ant (generated)" id="33">
+    <changeSet author="tester" id="003">
         <createIndex indexName="SYS_C0058200" tableName="AIRLINES" unique="true">
             <column name="CODE_ICAO"/>
         </createIndex>
     </changeSet>
 
-    <changeSet id="20140319-4" author="lefteris">
+    <changeSet author="tester" id="004">
         <comment>Add unique constraints in airlines</comment>
         <addUniqueConstraint tableName="AIRLINES" columnNames="CODE_ICAO" 
             constraintName="UC_AIRLINES_CODEICAO"/>
+    </changeSet>
+
+    <changeSet author="tester" id="005">
+        <addForeignKeyConstraint baseColumnNames="CREATED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_CREATED_BY_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
+    </changeSet>
+    <changeSet author="tester" id="006">
+        <addForeignKeyConstraint baseColumnNames="LAST_MODIFIED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_LAST_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
     </changeSet>
 
 ```
 
 And because the entity is @Audited we also need:
 
+> The *audit* table should have all the columns of the *audited* table plus the columns: `REV` and `REVTYPE`
+
 ```xml
-    <changeSet author="zkeramidas (generated)" id="1397467790536-5">
+    <changeSet author="tester" id="007">
         <createTable tableName="AIRLINES_AUD">
             <column name="ID" type="${type.uuid}">
                 <constraints nullable="false"/>
@@ -402,27 +369,16 @@ And because the entity is @Audited we also need:
         </createTable>
     </changeSet>
 
-    <changeSet author="zkeramidas (generated)" id="1397467790536-57">
+    <changeSet author="tester" id="008">
         <addPrimaryKey columnNames="ID, REV" 
             constraintName="SYS_C00106870" tableName="AIRLINES_AUD"/>
     </changeSet>
 
-    <changeSet author="zkeramidas (generated)" id="1397467790536-118">
+    <changeSet author="tester" id="009">
         <addForeignKeyConstraint baseColumnNames="REV" baseTableName="AIRLINES_AUD"
             constraintName="FK_HQXRE04GGJQAB8Y52CO2WN4MT" deferrable="false" 
             initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" 
             referencedColumnNames="ID" referencedTableName="REVISIONS"/>
     </changeSet>
 
-    <changeSet author="tester" id="007">
-        <addForeignKeyConstraint baseColumnNames="CREATED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_CREATED_BY_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
-    </changeSet>
-    <changeSet author="tester" id="008">
-        <addForeignKeyConstraint baseColumnNames="LAST_MODIFIED_BY_USER_ID" baseTableName="AIRLINES" constraintName="FK_AIRLINES_LAST_USER" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="USERS"/>
-    </changeSet>
-
 ```
-
-----
-Previous: [Create an application](Tutorial 01 - Create an application)
-Next: [Add Business Logic](Tutorial 03 - Add Business Logic)
